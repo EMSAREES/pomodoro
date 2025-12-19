@@ -1,0 +1,630 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;/* Hace que padding y border se incluyan en el width/height total */
+}
+
+body{
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;  /* Mínimo 100% de la altura de la ventana */
+    color: white;
+    transition: background-color 0.5s ease; /* Transición suave para el color de fondo */
+}
+
+body.short_Break {
+    background-color: rgb(56, 133, 138);
+}
+
+body.Long_Break {
+    background-color: rgb(57, 112, 151);
+}
+
+/* ----- Header Titulo ------ */
+header{
+    background-color: #ba4949;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.titulo{
+    display: flex; /* Activa flexbox para alinear ícono y texto */
+    align-items: center; /* Alinea verticalmente al centro */
+    gap: 8px; /* Espacio entre el ícono y el texto */
+    margin-left: 1rem; /* Evitar desplazamientos excesivos en pantallas pequeñas */
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.titulo img{
+    width: 40px; /* Tamaño del ícono */
+    height: 40px;
+}
+
+/*------ CONTENEDOR PRINCIPAL ------*/
+.contenedor{
+    background-color: #ba4949;
+    top: 134rem;
+}
+
+.contenedor-principal{
+    max-width: 500px; /* Ancho máximo - limita crecimiento en pantallas grandes */
+    margin:  auto; /* 0 arriba/abajo, "auto" centra horizontalmente */
+    padding: 0 20px; /* Padding lateral para móviles */
+}
+
+/* ----- TARJETA -----*/
+.tarjeta-timer{
+    background-color: rgba(255, 255, 255, 0.1); /* Blanco con 10% opacidad (efecto vidrio) */
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 20px; /* Espacio debajo de la tarjeta */
+}
+
+/* ----- BOTONES DE MODO (Pomodoro, Short Break, Long Break) -----*/
+.mode-buttons{
+    display: flex; /* para ponerlo fila horizontal */
+    gap: 8px; /* Espacio entre botones */
+    justify-content: center; /* Centra los botones horizontalmente */
+    margin-bottom: 40px; /* Espacio debajo de los botones */
+}
+
+.mode-buttons button {
+    background: none; /* Sin fondo por defecto */
+    border: none; /* Sin borde */
+    color: white;
+    padding: 8px 16px; /* Espacio interno: 8px arriba/abajo, 16px izq/der */
+    cursor: pointer; /* Cambia el cursor a manita al pasar el mouse */
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s; /* Animación suave de 0.3 segundos para todos los cambios */
+    border-radius: 4px; /* Esquinas ligeramente redondeadas */
+}
+
+.mode-buttons button.active {
+    background-color: rgba(0, 0, 0, 0.15); /* Fondo negro semi-transparente */
+}
+
+.mode-buttons button:hover {
+    background-color: rgba(0, 0, 0, 0.1); /* Fondo negro más sutil */
+}
+
+/* ----- Timer -----*/
+.timer{
+    font-size: 120px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ----- BOTÓN START -----*/
+.start-button{
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.start-button button{
+    background-color: white;
+    color: #ba4949;
+    border: none;
+    padding: 18px 50px; /* Padding generoso para hacer el botón grande */
+    cursor: pointer; /* Cambia el cursor a manita al pasar el mouse */
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s; /* Animación suave de 0.3 segundos para todos los cambios */
+    border-radius: 4px; /* Esquinas ligeramente redondeadas */
+}
+
+body.short_Break .start-button button {
+    color: rgb(56, 133, 138); /* mismo tono que el fondo */
+}
+
+body.Long_Break .start-button button {
+    color: rgb(57, 112, 151); /* mismo tono que el fondo */
+}
+
+.start-button button:hover {
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2); /* Sombra más pequeña */
+    transform: translateY(2px); /* Mueve el botón 2px hacia abajo */
+}
+
+.start-button button:active {
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2); /* Sombra aún más pequeña */
+    transform: translateY(4px); /* Mueve el botón 4px hacia abajo (efecto "presionado") */
+}
+
+/* ----- MENSAJE DE SESIÓN (#1 Time to focus!) -----*/
+.session-message {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 18px;
+    opacity: 0.9; /* Ligeramente transparente (90% visible) */
+}
+
+.session-message span {
+    font-weight: bold;
+}
+
+/* ----- SECCIÓN DE TAREAS -----*/
+.conteiner-task {
+    margin-top: 40px;
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.conteiner-task p {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    opacity: 0.95;
+}
+
+/* Soporte por si la clase se llama "container-task" (ortografía alternativa) */
+.container-task {
+    margin-top: 40px;
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.container-task p {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    letter-spacing: 0.5px;
+    opacity: 0.95;
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.task-header:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.task-header h3 {
+    font-size: 16px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    margin: 0;
+    flex: 1;
+    padding-right: 12px;
+    line-height: 1.5;
+}
+
+.task-options {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: white;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.7;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.task-options img {
+    width: 18px;
+    height: 18px;
+    filter: brightness(0) invert(1);
+    transition: transform 0.3s ease;
+}
+
+.task-options:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.1);
+}
+
+.task-options:hover img {
+    transform: rotate(90deg);
+}
+
+.task-options:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* ----- MENÚ EMERGENTE DE TAREAS -----*/
+.task-options-wrapper {
+    position: relative;
+}
+
+.task-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    background: rgba(41, 40, 40, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 10px;
+    padding: 8px;
+    min-width: 160px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+    animation: slideDown 0.2s ease-out;
+    overflow: hidden;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    text-align: left;
+}
+
+.dropdown-item svg {
+    flex-shrink: 0;
+    stroke: currentColor;
+}
+
+.dropdown-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 1);
+    transform: translateX(4px);
+}
+
+.dropdown-item.delete-item {
+    color: rgba(255, 107, 107, 0.9);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    margin-top: 4px;
+    padding-top: 12px;
+}
+
+.dropdown-item.delete-item:hover {
+    background: rgba(255, 107, 107, 0.15);
+    color: rgba(255, 107, 107, 1);
+}
+
+.dropdown-item.delete-item svg {
+    stroke: currentColor;
+}
+
+/* ----- BOTÓN "ADD TASK" -----*/
+.add-task {
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.add-task:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.5);
+    border-style: solid;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.add-task:active {
+    transform: translateY(0);
+}
+
+.add-task button {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 auto;
+    transition: all 0.3s ease;
+    letter-spacing: 0.3px;
+}
+
+.add-task:hover button {
+    color: rgba(255, 255, 255, 1);
+}
+
+.add-task button img {
+    width: 20px;
+    height: 20px;
+    transition: transform 0.3s ease;
+    filter: brightness(0) invert(1);
+}
+
+.add-task:hover button img {
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* ----- Boton Añadir Tarea -----*/
+.modal{
+    /* display: none; */
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(41, 40, 40, 0.384);
+    backdrop-filter: blur(12px); /* Efecto vidrio */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    width: 320px;
+    max-width: 90%;
+    color: #fff;
+    z-index: 1000;
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-content h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.modal-content input {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.modal-content button {
+  padding: 10px;
+  background-color: #fff;
+  color: #ff2600;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.modal-content button:hover {
+  background-color: #ffe3e0;
+}
+
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* --------------------- Responsive --------------------- */
+@media (max-width: 600px) {
+    .contenedor-principal {
+        max-width: 95%;
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .titulo {
+        margin-left: 0.5rem;
+        font-size: 18px;
+    }
+
+    .timer {
+        font-size: 64px; /* Reducir tamaño del timer en móviles */
+    }
+
+    .start-button button{
+        padding: 12px 28px;
+    }
+
+    .mode-buttons{
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .task-dropdown-menu {
+        min-width: 140px;
+        right: 0;
+    }
+
+    .dropdown-item {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 360px) {
+    .timer {
+        font-size: 48px;
+    }
+
+    .task-dropdown-menu {
+        min-width: 120px;
+    }
+}
+
+/* ----- COMPONENTE INFO ----- */
+.info-container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.info-wrapper {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 16px;
+    padding: 40px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.info-section {
+    margin-bottom: 32px;
+}
+
+.info-section:last-child {
+    margin-bottom: 0;
+}
+
+.info-section h3 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #2c3e50;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-section p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4a5568;
+    margin: 0;
+}
+
+.info-section ol,
+.info-section ul {
+    margin: 12px 0 0 0;
+    padding-left: 24px;
+}
+
+.info-section ol {
+    list-style: decimal;
+}
+
+.info-section ul {
+    list-style: disc;
+}
+
+.info-section li {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #4a5568;
+    margin-bottom: 8px;
+    padding-left: 8px;
+}
+
+.info-section li:last-child {
+    margin-bottom: 0;
+}
+
+.info-section strong {
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.info-section ol li::marker {
+    color: #ff6b6b;
+    font-weight: 700;
+}
+
+.info-section ul li::marker {
+    color: #ff6b6b;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .info-container {
+        margin: 30px auto;
+        padding: 0 16px;
+    }
+
+    .info-wrapper {
+        padding: 32px 24px;
+        border-radius: 12px;
+    }
+
+    .info-section {
+        margin-bottom: 28px;
+    }
+
+    .info-section h3 {
+        font-size: 20px;
+    }
+
+    .info-section p,
+    .info-section li {
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-container {
+        margin: 20px auto;
+        padding: 0 12px;
+    }
+
+    .info-wrapper {
+        padding: 24px 20px;
+    }
+
+    .info-section {
+        margin-bottom: 24px;
+    }
+
+    .info-section h3 {
+        font-size: 18px;
+    }
+
+    .info-section p,
+    .info-section li {
+        font-size: 14px;
+    }
+
+    .info-section ol,
+    .info-section ul {
+        padding-left: 20px;
+    }
+}
